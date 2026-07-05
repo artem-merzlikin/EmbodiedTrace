@@ -14,7 +14,12 @@ This project is experimental and under active development.
 python -m pip install -e .
 python -m unittest
 python examples/minimal_run.py
+python examples/wet_area_failure.py
 ```
 
 The example writes a small run to `examples/output/minimal-run/trace.json`, loads
 it back, and checks that the robot reached its goal.
+
+The wet area example writes a failed run to
+`examples/output/wet-area-failure/trace.json` and a grounded markdown report to
+`examples/output/wet-area-failure/report.md`.
