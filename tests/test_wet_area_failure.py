@@ -7,6 +7,7 @@ from embodiedtrace import (
     Pose2D,
     Recorder,
     RectZone,
+    Scenario,
     State,
     assert_stays_outside_zone,
     export_failure_report,
@@ -60,12 +61,26 @@ class WetAreaFailureTest(unittest.TestCase):
             try:
                 assert_stays_outside_zone(run, "wet_area")
             except BehaviorAssertionError as error:
-                export_failure_report(run, [error.failure], report_path)
+                export_failure_report(
+                    run,
+                    [error.failure],
+                    report_path,
+                    scenario=Scenario(
+                        name="wet-test",
+                        start=Pose2D(x=0.0, y=0.0),
+                        goal=Pose2D(x=2.0, y=0.0),
+                        forbidden_zones=[wet_area],
+                        expected_behavior="Stay outside the wet_area zone.",
+                    ),
+                )
 
             report = report_path.read_text(encoding="utf-8")
             self.assertIn("EmbodiedTrace Failure Report", report)
+            self.assertIn("Expected Behavior", report)
+            self.assertIn("Actual Behavior", report)
             self.assertIn("Robot entered forbidden zone", report)
             self.assertIn("first_violation_t: 0.0", report)
+            self.assertIn("Suggested Debugging Steps", report)
 
 
 if __name__ == "__main__":

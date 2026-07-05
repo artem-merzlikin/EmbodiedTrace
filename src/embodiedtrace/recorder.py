@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from .run import Pose2D, RectZone, Run, State
+from .scenario import Scenario
 
 
 class Recorder:
@@ -13,8 +14,17 @@ class Recorder:
         run_id: str = "run",
         goal: Pose2D | None = None,
         forbidden_zones: list[RectZone] | None = None,
+        scenario: Scenario | None = None,
     ):
         self.output_dir = Path(output_dir)
+        if scenario is not None:
+            if run_id == "run":
+                run_id = scenario.name
+            if goal is None:
+                goal = scenario.goal
+            if forbidden_zones is None:
+                forbidden_zones = scenario.forbidden_zones
+
         self.run_id = run_id
         self.goal = goal
         self.forbidden_zones = list(forbidden_zones or [])

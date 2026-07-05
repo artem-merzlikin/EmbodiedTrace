@@ -1,0 +1,24 @@
+{
+  "name": "wet-area-failure",
+  "description": "A simple 2D navigation run where the robot reaches the goal but cuts through a forbidden wet area.",
+  "expected_behavior": "Reach the goal at x=4.00, y=0.00 without entering the wet_area forbidden zone.",
+  "start": {
+    "x": 0.0,
+    "y": 0.0,
+    "theta": 0.0
+  },
+  "goal": {
+    "x": 4.0,
+    "y": 0.0,
+    "theta": 0.0
+  },
+  "forbidden_zones": [
+    {
+      "name": "wet_area",
+      "x_min": 1.4,
+      "x_max": 2.6,
+      "y_min": -0.5,
+      "y_max": 0.5
+    }
+  ]
+}

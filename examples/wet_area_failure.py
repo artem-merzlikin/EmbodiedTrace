@@ -4,7 +4,7 @@ from embodiedtrace import (
     BehaviorAssertionError,
     Pose2D,
     Recorder,
-    RectZone,
+    Scenario,
     State,
     assert_goal_reached,
     assert_stays_outside_zone,
@@ -13,26 +13,18 @@ from embodiedtrace import (
 )
 
 
+scenario_path = Path(__file__).parent / "wet_area_failure" / "scenario.json"
 output_dir = Path(__file__).parent / "output" / "wet-area-failure"
 trace_path = output_dir / "trace.json"
 report_path = output_dir / "report.md"
 
-goal = Pose2D(x=4.0, y=0.0)
-wet_area = RectZone(
-    name="wet_area",
-    x_min=1.4,
-    x_max=2.6,
-    y_min=-0.5,
-    y_max=0.5,
-)
+scenario = Scenario.load(scenario_path)
 
 with Recorder(
     output_dir,
-    run_id="wet-area-failure",
-    goal=goal,
-    forbidden_zones=[wet_area],
+    scenario=scenario,
 ) as rec:
-    rec.log_state(State(t=0.0, pose=Pose2D(x=0.0, y=0.0)))
+    rec.log_state(State(t=0.0, pose=scenario.start))
     rec.log_state(State(t=1.0, pose=Pose2D(x=1.0, y=0.0)))
     rec.log_state(State(t=2.0, pose=Pose2D(x=1.8, y=0.0)))
     rec.log_state(State(t=3.0, pose=Pose2D(x=2.3, y=0.0)))
@@ -56,6 +48,7 @@ export_failure_report(
     failures,
     report_path,
     trace_path=trace_path,
+    scenario=scenario,
 )
 
 print(f"Recorded {len(run.states)} states to {trace_path}")

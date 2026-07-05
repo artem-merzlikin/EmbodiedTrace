@@ -9,6 +9,7 @@ from .assertions import (
 from .recorder import Recorder
 from .reports import export_failure_report
 from .run import Pose2D, RectZone, Run, State, load_run
+from .scenario import Scenario
 
 __all__ = [
     "BehaviorAssertionError",
@@ -17,6 +18,7 @@ __all__ = [
     "RectZone",
     "Recorder",
     "Run",
+    "Scenario",
     "State",
     "assert_goal_reached",
     "assert_stays_outside_zone",

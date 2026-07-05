@@ -23,3 +23,7 @@ it back, and checks that the robot reached its goal.
 The wet area example writes a failed run to
 `examples/output/wet-area-failure/trace.json` and a grounded markdown report to
 `examples/output/wet-area-failure/report.md`.
+
+The wet area demo reads its expected behavior from
+`examples/wet_area_failure/scenario.json`, then records what actually happened
+and reports the mismatch.
