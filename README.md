@@ -27,11 +27,3 @@ The wet area example writes a failed run to
 The wet area demo reads its expected behavior from
 `examples/wet_area_failure/scenario.json`, then records what actually happened
 and reports the mismatch.
-
-## Early Feedback
-
-This project is still looking for problem-shaping feedback from robotics,
-simulation, and autonomous-agent builders.
-
-- [Devlog: Testing Robot Behavior With Traces](docs/devlog-001-testing-robot-behavior-with-traces.md)
-- [Feedback request template](docs/feedback-request.md)
